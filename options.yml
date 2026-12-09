@@ -1,0 +1,11 @@
+meta:
+  version: 1.0.0
+options:
+- name: music
+  url: ConqueringEurope.music
+  header: '{{music}}'
+  text: '{{music_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
