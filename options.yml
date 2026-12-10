@@ -1,0 +1,83 @@
+meta:
+  version: 1.0.0
+options:
+- name: weather
+  url: ConqueringEurope.weather
+  header: '{{weather}}'
+  text: '{{weather_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: fog
+  url: ConqueringEurope.fog
+  header: '{{fog}}'
+  text: '{{fog_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: clouds
+  url: ConqueringEurope.clouds
+  header: '{{clouds}}'
+  text: '{{clouds_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: thunderstorms
+  url: ConqueringEurope.thunderstorms
+  header: '{{thunderstorms}}'
+  text: '{{thunderstorms_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: lens
+  url: ConqueringEurope.lens
+  header: '{{lens}}'
+  text: '{{lens_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: storms
+  url: ConqueringEurope.storms
+  header: '{{storms}}'
+  text: '{{storms_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: hail
+  url: ConqueringEurope.hail
+  header: '{{hail}}'
+  text: '{{hail_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: sounds
+  url: ConqueringEurope.sounds
+  header: '{{sounds}}'
+  text: '{{sounds_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: smoke
+  url: ConqueringEurope.smoke
+  header: '{{smoke}}'
+  text: '{{smoke_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: music
+  url: ConqueringEurope.music
+  header: '{{music}}'
+  text: '{{music_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
