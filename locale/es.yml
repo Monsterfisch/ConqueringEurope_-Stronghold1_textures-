@@ -1,1 +1,3 @@
 tags.textures: Texturas
+music: "Stronghold music"
+music_details: "Plays the songs of the first Stronghold instead of Crusader's: each one in the place of the Crusader song of the same kind. Needs a game restart."
