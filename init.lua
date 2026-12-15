@@ -13,15 +13,15 @@ local WEATHER = {
     per = 160,
     max = 12000,
     layers = {
-      { name = "rain", share = 50, size = { 1.4, 1.8 }, stretch = 5, speed = { 5, 6.5 }, alpha = 0.3,
-        wind = 1.2, slant = 1 },
-      { name = "rain", share = 35, size = { 1.8, 2.3 }, stretch = 6, speed = { 7, 9 }, alpha = 0.4,
-        wind = 1.4, slant = 1 },
-      { name = "rain", share = 15, size = { 2.3, 3 }, stretch = 7, speed = { 10, 12 }, alpha = 0.45,
-        wind = 1.6, soft = 0.3, slant = 1 },
+      { name = "rain", share = 50, size = { 1.4, 1.8 }, stretch = 10, speed = { 5, 6.5 }, alpha = 0.3,
+        wind = 3.6, soft = 0.6, slant = 1, depth = 0.85, steady = true, color = { 150, 156, 165 } },
+      { name = "rain", share = 35, size = { 1.8, 2.3 }, stretch = 11, speed = { 7, 9 }, alpha = 0.4,
+        wind = 4.2, soft = 0.6, slant = 1, depth = 0.85, steady = true, color = { 150, 156, 165 } },
+      { name = "rain", share = 15, size = { 2.3, 3 }, stretch = 12, speed = { 10, 12 }, alpha = 0.45,
+        wind = 4.8, soft = 0.6, slant = 1, depth = 0.85, steady = true, color = { 150, 156, 165 } },
       -- hail stones: round, bright and fast, only in the hail state
       { name = "hail", optIn = true, share = 60, size = { 2, 3.2 }, stretch = 1.2, speed = { 13, 17 },
-        alpha = 0.9, wind = 0.7, soft = 0.25 },
+        alpha = 0.9, wind = 0.7, soft = 0.25, depth = 0.5 },
     },
   },
   sheets = {
@@ -59,7 +59,7 @@ local WEATHER = {
     { name = "hail", file = DIR .. "sounds/hail.wav", volume = 1, zoom = { 0.5, 1.5 }, far = 0.45 },
     -- birds while it is dry: the game's own bird loops, louder copies
     { name = "birds", file = { DIR .. "sounds/birdsloop_01.wav", DIR .. "sounds/birdsloop_02.wav" }, volume = 1,
-      zoom = { 0.5, 1.5 }, far = 0.1 },
+      zoom = { 0.6, 2 }, far = 0.02 },
   },
   -- the air shimmers over fires (no hot days here: only fires)
   heat = { amount = 2, size = 24, speed = 1, fire = 1 },
@@ -77,32 +77,32 @@ local WEATHER = {
     { name = "mist", density = 0, wind = 0.1, cover = 0.2, shade = 0.1, sounds = { birds = 0.5 }, dwell = { 60, 150 }, fade = { 20, 40 },
       sheets = { shadows = 0.3, fog = 1, cloudsLow = 0.4, cloudsHigh = 0.3 },
       next = { clear = 0.85, drizzle = 0.15 } },
-    { name = "drizzle", density = 0.25, speed = 0.8, wind = 0.4, lens = 0.15, cover = 0.35, shade = 0.3,
+    { name = "drizzle", density = 0.25, haze = 0.08, speed = 0.8, wind = 0.4, lens = 0.15, cover = 0.35, shade = 0.3,
       sounds = { rain = 0.35 }, dwell = { 120, 300 }, fade = { 10, 20 },
       sheets = { shadows = 0.35, fog = 0.55, cloudsLow = 0.8, cloudsHigh = 0.7 },
       next = { clear = 0.5, mist = 0.15, rain = 0.35 } },
     -- a dry gale: few drops, strong gusts, trees and flags swaying hard
-    { name = "storm", density = 0.12, speed = 1.1, wind = 2.5, gust = 1.6, turbulence = 0.4, trees = 1,
+    { name = "storm", density = 0.12, haze = 0.08, speed = 1.1, wind = 2.5, gust = 1.6, turbulence = 0.4, trees = 1,
       cover = 0.9, shade = 0.75, sounds = { rain = 0.15 },
       lens = 0.05, dwell = { 60, 150 }, fade = { 10, 20 }, cooldown = 300,
       sheets = { gloom = 0.2, cloudsLow = 1, cloudsHigh = 1 },
       next = { clear = 0.55, rain = 0.25, thunderstorm = 0.2 } },
-    { name = "rain", density = 0.55, wind = 0.8, lens = 0.4, trees = 0.25, cover = 0.6, shade = 0.55,
+    { name = "rain", density = 0.55, haze = 0.14, wind = 0.8, lens = 0.4, trees = 0.25, cover = 0.6, shade = 0.55,
       sounds = { rain = 0.7 }, dwell = { 90, 240 }, fade = { 10, 20 },
       sheets = { fog = 0.4, gloom = 0.1, cloudsLow = 1, cloudsHigh = 0.8 },
       next = { clear = 0.3, drizzle = 0.35, storm = 0.05, downpour = 0.2, hail = 0.05, thunderstorm = 0.05 } },
-    { name = "downpour", density = 0.85, speed = 1.15, wind = 1.2, lens = 0.8, trees = 0.6,
+    { name = "downpour", density = 0.85, haze = 0.2, speed = 1.15, wind = 1.2, lens = 0.8, trees = 0.6,
       cover = 0.8, shade = 0.8, sounds = { rain = 1 }, gust = 0.8, turbulence = 0.2,
       dwell = { 60, 150 }, fade = { 8, 15 },
       sheets = { fog = 0.35, gloom = 0.35, cloudsLow = 1, cloudsHigh = 1 },
       next = { clear = 0.25, rain = 0.45, hail = 0.1, thunderstorm = 0.2 } },
     -- a short hail shower: rain turns into fast white stones
-    { name = "hail", density = 0.8, speed = 1.1, wind = 1, gust = 0.8, turbulence = 0.2, trees = 0.6,
+    { name = "hail", density = 0.8, haze = 0.18, speed = 1.1, wind = 1, gust = 0.8, turbulence = 0.2, trees = 0.6,
       cover = 0.85, shade = 0.85, sounds = { hail = 1, rain = 0.4 },
       lens = 0.3, layers = { hail = 1, rain = 0.35 }, dwell = { 20, 60 }, fade = { 4, 8 }, cooldown = 900,
       sheets = { gloom = 0.4, cloudsLow = 1, cloudsHigh = 1 },
       next = { clear = 0.35, rain = 0.45, downpour = 0.2 } },
-    { name = "thunderstorm", density = 1, speed = 1.2, wind = 1.5, lens = 1, trees = 1,
+    { name = "thunderstorm", density = 1, haze = 0.22, speed = 1.2, wind = 1.5, lens = 1, trees = 1,
       cover = 1, shade = 1, sounds = { rain = 1 }, gust = 1.4, turbulence = 0.35, lift = 0.3,
       dwell = { 45, 120 }, fade = { 8, 12 }, fadeOut = { 15, 25 }, cooldown = 600, lightning = { 6, 20 },
       sheets = { fog = 0.3, gloom = 1, cloudsLow = 1, cloudsHigh = 1 },
@@ -166,37 +166,10 @@ local function configure(config)
   end
 end
 
--- Between the songs Crusader plays its short flute and oud tunes (oud_01-24, flt_01-19), a few in
--- a row, then a pause. Each of them plays a whole calm Stronghold song instead, so no tune stops
--- in the middle of a phrase. A later override wins over the folder's own files.
-local INTERLUDE_SONGS = {
-  "apaneintheglass", "caravan_ambient", "trancefusion", "crusader_solo", "thelastdrop", "caravan",
-  "sandalmaker", "dar meshq", "monks1", "stainedglass1", "flt_narr1",
-}
-
-local function playSongsAsInterludes()
-  local resolve = io.resolveAliasedPath or function(p) return p end
-  local dir = resolve("ucp/plugins/ConqueringEurope/music/fx/music/"):gsub("\\", "/")
-  if dir:sub(-1) ~= "/" then dir = dir .. "/" end
-  local n = 0
-  local function map(tune)
-    local song = INTERLUDE_SONGS[n % #INTERLUDE_SONGS + 1]
-    n = n + 1
-    modules.files:overrideFileWith("fx\\music\\" .. tune .. ".raw", dir .. song .. ".raw")
-  end
-  for i = 1, 24 do map(string.format("oud_%02d", i)) end
-  for i = 1, 19 do map(string.format("flt_%02d", i)) end
-end
-
 return {
   enable = function(self, config)
     modules.files:registerFileSource('ucp/plugins/ConqueringEurope/resources/')
     if type(config) ~= "table" then config = {} end
-    -- Stronghold's songs in place of Crusader's (music/fx/music, kept out of the repo)
-    if config.music ~= false then
-      modules.files:registerFileSource('ucp/plugins/ConqueringEurope/music/')
-      playSongsAsInterludes()
-    end
     if config.weather ~= false then
       configure(config)
       -- the game's wind sounds, replaced while the weather is on
