@@ -69,6 +69,8 @@ local WEATHER = {
   -- rain drops on the camera lens, like on a window pane: big ones run down and leave wet trails
   lens = { size = { 6, 24 }, max = 768, rate = 2, fine = 110, slide = 0.45, speed = { 60, 170 }, life = { 1.5, 4 },
     alpha = 0.7 },
+  -- drawn and timed as Map Weather 1.0.1 to 1.0.3 did
+  draw = "screen", blend = "dither", timing = "game", pause = "wait", windTurn = "round", newGame = "fresh",
   states = {
     -- sunny: a few high clouds, no fog; the weather comes back here after every wet spell
     { name = "clear", density = 0, wind = 0.2, sounds = { birds = 1 }, dwell = { 240, 600 }, fade = { 20, 40 },
