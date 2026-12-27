@@ -21,3 +21,5 @@ converted to 22 kHz WAV for the game.
 | weather/sounds/birdsloop_01.wav, birdsloop_02.wav | Stronghold Crusader's own bird loops (fx/birdsloop_01.wav, fx/birdsloop_02.wav) by Firefly Studios, made louder - to be replaced with our own sounds |
 
 All loops were made louder for this pack (to about the same loudness, soft-limited so the peaks do not clip).
+
+weather/sounds/crickets.wav, owl1.wav, owl2.wav, frogs.wav: synthesised for these packs (no recordings used), free to use.

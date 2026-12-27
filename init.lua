@@ -7,7 +7,12 @@
 -- Speeds and wind are pixels per 1/60 s; dwell, fade and linger times are seconds.
 local DIR = "ucp/plugins/ConqueringEurope/weather/"
 
+-- at night (Map Weather's experimental night): buildings lit in 3D, with their own few lights where
+-- somebody is home or at work or on the walls, and the shapes of walls, goods, rocks and plants
+local NIGHT = { models = DIR .. "night/buildings.depth", sprites = DIR .. "night/small.sprites" }
+
 local WEATHER = {
+  night = NIGHT,
   particles = {
     color = { 175, 188, 205 },
     per = 160,
@@ -58,8 +63,15 @@ local WEATHER = {
       DIR .. "sounds/rain2.wav", DIR .. "sounds/rain3.wav", DIR .. "sounds/rain4.wav" }, volume = 1, zoom = { 0.5, 1.5 }, far = 0.45 },
     { name = "hail", file = DIR .. "sounds/hail.wav", volume = 1, zoom = { 0.5, 1.5 }, far = 0.45 },
     -- birds while it is dry: the game's own bird loops, louder copies
-    { name = "birds", file = { DIR .. "sounds/birdsloop_01.wav", DIR .. "sounds/birdsloop_02.wav" }, volume = 1,
+    { name = "birds", time = "day", file = { DIR .. "sounds/birdsloop_01.wav", DIR .. "sounds/birdsloop_02.wav" }, volume = 1,
       zoom = { 0.6, 2 }, far = 0.02 },
+    -- at night (Map Weather's experimental night): crickets and now and then an owl instead of the
+    -- birds, frogs near marsh (made for these packs, see CREDITS.md)
+    { name = "crickets", file = DIR .. "sounds/crickets.wav", volume = 0.8, time = "night", zoom = { 0.6, 2 }, far = 0.05 },
+    { name = "owl", file = { DIR .. "sounds/owl1.wav", DIR .. "sounds/owl2.wav" }, volume = 0.7, time = "night",
+      zoom = { 0.6, 2 }, far = 0.15 },
+    { name = "frogs", file = DIR .. "sounds/frogs.wav", volume = 0.8, time = "night", terrain = "marsh",
+      zoom = { 0.6, 2 }, far = 0.05 },
   },
   -- the air shimmers over fires (no hot days here: only fires)
   heat = { amount = 2, size = 24, speed = 1, fire = 1 },
@@ -73,10 +85,10 @@ local WEATHER = {
   draw = "screen", blend = "dither", timing = "game", pause = "wait", windTurn = "round", newGame = "fresh",
   states = {
     -- sunny: a few high clouds, no fog; the weather comes back here after every wet spell
-    { name = "clear", density = 0, wind = 0.2, sounds = { birds = 1 }, dwell = { 240, 600 }, fade = { 20, 40 },
+    { name = "clear", density = 0, wind = 0.2, sounds = { birds = 1, crickets = 1, owl = 1, frogs = 1 }, dwell = { 240, 600 }, fade = { 20, 40 },
       sheets = { shadows = 1, cloudsHigh = 0.25 },
       next = { mist = 0.45, drizzle = 0.4, storm = 0.15 } },
-    { name = "mist", density = 0, wind = 0.1, cover = 0.2, shade = 0.1, sounds = { birds = 0.5 }, dwell = { 60, 150 }, fade = { 20, 40 },
+    { name = "mist", density = 0, wind = 0.1, cover = 0.2, shade = 0.1, sounds = { birds = 0.5, crickets = 0.5, owl = 0.5, frogs = 0.5 }, dwell = { 60, 150 }, fade = { 20, 40 },
       sheets = { shadows = 0.3, fog = 1, cloudsLow = 0.4, cloudsHigh = 0.3 },
       next = { clear = 0.85, drizzle = 0.15 } },
     { name = "drizzle", density = 0.25, haze = 0.08, speed = 0.8, wind = 0.4, lens = 0.15, cover = 0.35, shade = 0.3,
