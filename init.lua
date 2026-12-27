@@ -7,7 +7,8 @@ local INTERLUDE_SONGS = {
 }
 
 local function playSongsAsInterludes()
-  local resolve = io.resolveAliasedPath or function(p) return p end
+  -- plugins have no io; the framework resolves the plain ucp/plugins/<name>/ path itself
+  local resolve = (type(io) == "table" and io.resolveAliasedPath) or function(p) return p end
   local dir = resolve("ucp/plugins/ConqueringEurope/music/fx/music/"):gsub("\\", "/")
   if dir:sub(-1) ~= "/" then dir = dir .. "/" end
   local n = 0
